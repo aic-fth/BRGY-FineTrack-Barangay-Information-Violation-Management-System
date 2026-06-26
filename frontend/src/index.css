@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  background-color: #ffffff;
+  color: #0f172a;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+html.dark body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+.bg-hero-gradient {
+  background: radial-gradient(circle at top, #f8fcff 0%, #ffffff 42%, #f8fafc 100%);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%) skewX(-5deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) skewX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.2), 0 0 40px rgba(0, 210, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 210, 255, 0.4), 0 0 60px rgba(0, 210, 255, 0.2);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shimmer-gradient {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Simple, accessible tooltip utility
+   Usage: <span className="tooltip" data-tooltip="Helpful text" tabIndex="0">i</span>
+   - Hover or focus to show. Keeps styling minimal and matches premium theme. */
+.tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: help;
+}
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 10px);
+  background: rgba(2,6,23,0.95);
+  color: #fff;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .12s ease, transform .12s ease;
+  transform-origin: bottom center;
+  z-index: 60;
+}
+.tooltip::before {
+  /* small arrow */
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 2px);
+  border-width: 6px 6px 0 6px;
+  border-style: solid;
+  border-color: rgba(2,6,23,0.95) transparent transparent transparent;
+  opacity: 0;
+  transition: opacity .12s ease;
+  z-index: 60;
+}
+.tooltip:hover::after,
+.tooltip:focus::after,
+.tooltip:active::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+.tooltip:hover::before,
+.tooltip:focus::before,
+.tooltip:active::before {
+  opacity: 1;
+}
+
+/* small size helper */
+.tooltip-sm::after { padding: 4px 6px; font-size: 11px; }
+
+/* Gradient button utilities */
+.btn-gradient {
+  @apply bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-bold rounded-full shadow-lg shadow-cyan-400/30 hover:shadow-xl hover:shadow-cyan-500/50 transition-all hover:-translate-y-0.5;
+}
+
+.btn-gradient:active {
+  @apply scale-95;
+}
+
+/* Premium card utilities */
+.card-premium {
+  @apply rounded-[32px] border border-cyan-200/50 bg-gradient-to-br from-white via-cyan-50/30 to-blue-50/20 p-6 shadow-lg shadow-cyan-200/30;
+}
+
